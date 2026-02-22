@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart</title>
+
+  <style>
+    body { font-family: Poppins, sans-serif; background: #fff8f0; padding: 20px; }
+
+    h1 { text-align: center; color: #ff6347; }
+
+    .cart-box {
+      width: 60%;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    .cancel-btn {
+      background: red;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff6347;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<div class="cart-box">
+  <table id="cartTable">
+    <tr>
+      <th>Item</th>
+      <th>Price</th>
+      <th>Cancel</th>
+    </tr>
+  </table>
+
+  <h2 id="totalAmount">Total: ₹0</h2>
+
+  <button class="confirm-btn" onclick="placeOrder()">Confirm Order</button>
+
+  <a class="home-link" href="index.html">⬅ Back to Home</a>
+</div>
+
+<script>
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let table = document.getElementById("cartTable");
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        let row = table.insertRow();
+        row.insertCell(0).innerHTML = item.itemName;
+        row.insertCell(1).innerHTML = "₹" + item.itemPrice;
+        row.insertCell(2).innerHTML =
+            `<button class='cancel-btn' onclick='removeItem(${index})'>X</button>`;
+
+        total += item.itemPrice;
+    });
+
+    document.getElementById("totalAmount").innerHTML = "Total: ₹" + total;
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart"));
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+function placeOrder() {
+    localStorage.removeItem("cart");
+    alert("🎉 Your Order Has Been Placed Successfully!");
+    location.href = "index.html";
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

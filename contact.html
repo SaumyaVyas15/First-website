@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us – TastyBite Restaurant</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #fff8f0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    header {
+      background: #ff6347;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .contact-section {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff6347;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #ff6347;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e5533d;
+    }
+
+    .map-box {
+      margin-top: 40px;
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .social {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .social a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #ff6347;
+      font-size: 1.2rem;
+    }
+    .social a:hover { text-decoration: underline; }
+
+    footer {
+      background: #ff6347;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Contact Us</h1>
+  <nav>
+    <a href="inde.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="contact-section">
+
+  <h1>Get in Touch</h1>
+
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="number" placeholder="Phone Number" required>
+    <textarea rows="5" placeholder="Your Message..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <!-- LOCATION MAP -->
+  <div class="map-box">
+    <iframe 
+      width="100%" 
+      height="300" 
+      frameborder="0" 
+      style="border:0"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.733272967478!2d72.87765551537623!3d19.07609068708879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA0JzMzLjkiTiA3MsKwNTInNDkuNiJF!5e0!3m2!1sen!2sin!4v1616588999999"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- SOCIAL LINKS -->
+  <div class="social">
+    <h2>Follow Us</h2>
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">Twitter</a>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 TastyBite Restaurant
+</footer>
+
+</body>
+</html>
